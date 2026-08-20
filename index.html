@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>임:목 — Portfolio</title>
+<meta name="description" content="임목 — 디자인 & 프론트엔드. 성실하고 측정 가능한 좋은 디자인을 만듭니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111111;
+  --white:#ffffff;
+  --blue:#3233ff;
+  --orange:#ff5f0f;
+  --purple:#c67fd9;
+  --dark:#151517;
+  --line: rgba(17,17,17,.12);
+  --line-dark: rgba(255,255,255,.14);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Inter', 'Noto Sans KR', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--white);
+  color:var(--black);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+.mono{font-family:var(--mono);}
+.container{width:100%; max-width:1400px; margin:0 auto; padding:0 40px;}
+
+/* ---------- Reveal ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ---------- Header ---------- */
+header{
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 40px;
+  transition: color .5s var(--ease), border-color .5s var(--ease);
+  color:var(--black);
+  mix-blend-mode:normal;
+}
+header.on-dark{color:var(--white);}
+.logo{font-weight:800; font-size:20px; letter-spacing:-0.02em;}
+.header-center{display:flex; align-items:center; gap:36px;}
+.clock{font-family:var(--mono); font-size:12px; letter-spacing:.02em; opacity:.75;}
+nav{display:flex; gap:28px; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em;}
+nav a{opacity:.7; transition:opacity .3s var(--ease);}
+nav a:hover{opacity:1;}
+.cta-btn{
+  font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em;
+  border:1px solid currentColor; padding:10px 18px; border-radius:999px;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.cta-btn:hover{background:var(--blue); border-color:var(--blue); color:#fff;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  height:100vh; min-height:640px;
+  background:var(--dark);
+  overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  perspective:1600px;
+}
+.hero-info{
+  position:absolute; left:40px; bottom:48px; z-index:5; color:#fff;
+  font-family:var(--mono); font-size:12px; line-height:1.9;
+}
+.hero-info .idx{font-size:34px; font-weight:600; letter-spacing:-.02em; display:block; margin-bottom:6px;}
+.hero-info .cat{color:var(--blue); text-transform:uppercase; letter-spacing:.05em; display:block;}
+.hero-info .name{color:#fff; opacity:.85; font-size:16px; display:block; margin-top:2px;}
+.hero-hint{
+  position:absolute; right:40px; bottom:48px; z-index:5; color:rgba(255,255,255,.5);
+  font-family:var(--mono); font-size:11px; text-align:right; line-height:1.8;
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.deck-wrap{
+  position:relative; width:420px; height:520px;
+  transform-style:preserve-3d;
+  transition: transform .15s linear;
+}
+.card{
+  position:absolute; top:0; left:0; width:420px; height:520px;
+  border-radius:14px; overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+  transform-style:preserve-3d;
+  transition: transform .7s var(--ease), filter .7s var(--ease), opacity .7s var(--ease);
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.08);
+}
+.card .mock{width:100%; height:100%; position:relative;}
+.badge{
+  position:absolute; width:104px; height:104px; border-radius:50%;
+  background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.03em; text-align:center;
+  pointer-events:none; z-index:50; opacity:0; transition:opacity .25s var(--ease); line-height:1.3;
+}
+.badge.show{opacity:1;}
+
+/* mockup base */
+.mock{background:#fff; color:#111; font-family:var(--sans);}
+.mock .m-top{display:flex; align-items:center; justify-content:space-between; padding:16px 18px; font-family:var(--mono); font-size:10px; letter-spacing:.03em; text-transform:uppercase;}
+.mock .m-dot{width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.6;}
+.mock .m-body{padding:0 18px;}
+.mock .m-title{font-weight:800; font-size:28px; letter-spacing:-.02em; line-height:1.1;}
+.mock .m-sub{font-family:var(--mono); font-size:10px; margin-top:10px; opacity:.65; text-transform:uppercase; letter-spacing:.04em;}
+.mock .m-bars{display:flex; gap:6px; margin-top:22px;}
+.mock .m-bar{flex:1; border-radius:4px;}
+.mock .m-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; padding:0 18px;}
+.mock .m-box{border-radius:8px; aspect-ratio:1;}
+.mock .m-foot{position:absolute; bottom:16px; left:18px; right:18px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:9px; text-transform:uppercase; opacity:.5;}
+
+/* Card 1: penTest */
+.mock.m1{background:#1a0d0d; color:#ffb3b3;}
+.mock.m1 .m-title{color:#fff;}
+.mock.m1 .accent{color:#ff3b30;}
+.mock.m1 .m-bar{background:#ff3b30;}
+.mock.m1 .m-box{background:linear-gradient(135deg,#2a0f0f,#4d1414);}
+/* Card 2: 홍구 로봇 */
+.mock.m2{background:#f4ede4; color:#5b3a29;}
+.mock.m2 .m-title{color:#3d2416;}
+.mock.m2 .m-bar{background:#8a5a3c;}
+.mock.m2 .m-box{background:linear-gradient(135deg,#c9a988,#8a5a3c);}
+/* Card 3: plated. */
+.mock.m3{background:#161311; color:#e8c9a0;}
+.mock.m3 .m-title{color:#fff;}
+.mock.m3 .m-bar{background:#e8c9a0;}
+.mock.m3 .m-box{background:radial-gradient(circle at 30% 30%, #3a2c1c, #161311);}
+/* Card 4: NERVE */
+.mock.m4{background:#eaf6fb; color:#0e5c73;}
+.mock.m4 .m-title{color:#08404f;}
+.mock.m4 .m-bar{background:#39b6d9;}
+.mock.m4 .m-box{background:linear-gradient(135deg,#bfe9f5,#39b6d9);}
+/* Card 5: archon */
+.mock.m5{background:#1c1108; color:#ffb877;}
+.mock.m5 .m-title{color:#fff;}
+.mock.m5 .m-bar{background:var(--orange);}
+.mock.m5 .m-box{background:linear-gradient(135deg,#ff5f0f,#3a1c05);}
+/* Card 6: K-클리닉 */
+.mock.m6{background:linear-gradient(160deg,#3233ff,#7b7cff); color:#fff;}
+.mock.m6 .m-title{color:#fff;}
+.mock.m6 .m-bar{background:#fff; opacity:.85;}
+.mock.m6 .m-box{background:rgba(255,255,255,.18);}
+/* Card 7: HYVE.SYSTEMS */
+.mock.m7{background:#0a1614; color:#7fe3cf;}
+.mock.m7 .m-title{color:#fff; font-family:var(--mono); font-weight:600;}
+.mock.m7 .m-bar{background:#1fbf9f;}
+.mock.m7 .m-box{background:linear-gradient(135deg,#0f2b26,#1fbf9f);}
+/* Card 8: HSE */
+.mock.m8{background:#fafafa; color:#333;}
+.mock.m8 .m-title{color:#111;}
+.mock.m8 .m-bar{background:#b8b8b8;}
+.mock.m8 .m-box{background:linear-gradient(135deg,#e9e9e9,#c7c7c7);}
+/* Card 9: EMBER */
+.mock.m9{background:#170606; color:#ff8b7a;}
+.mock.m9 .m-title{color:#fff;}
+.mock.m9 .m-bar{background:#c0392b;}
+.mock.m9 .m-box{background:radial-gradient(circle at 60% 40%,#c0392b,#170606);}
+/* Card 10: Vectra CNC */
+.mock.m10{background:#fff; color:#c0392b;}
+.mock.m10 .m-title{color:#111;}
+.mock.m10 .m-bar{background:#c0392b;}
+.mock.m10 .m-box{background:repeating-linear-gradient(45deg,#c0392b,#c0392b 6px,#fff 6px,#fff 12px);}
+
+/* ---------- Section header pattern ---------- */
+.sec-head{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:20px;
+  padding:120px 0 60px; align-items:end;
+}
+.tagchip{
+  grid-column: span 2;
+  display:inline-block; background:var(--black); color:#fff;
+  font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  padding:6px 12px; border-radius:999px; height:fit-content;
+}
+.sec-title{
+  grid-column: span 6; font-size:clamp(32px,4.2vw,56px); font-weight:800; letter-spacing:-.03em; line-height:1.05;
+}
+.sec-desc{
+  grid-column: span 4; font-family:var(--mono); font-size:13px; line-height:1.7; opacity:.7; align-self:end;
+}
+
+/* ---------- Overview / Skills ---------- */
+section{position:relative;}
+.skills-grid{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding-bottom:120px;
+}
+.skill-card{
+  grid-column: span 4;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+.skill-card.wide{grid-column: span 12;}
+.skill-card .num{font-family:var(--mono); font-size:12px; opacity:.5;}
+.skill-card .simg{
+  width:100%; aspect-ratio:16/10; border-radius:10px; margin:14px 0; overflow:hidden;
+}
+.skill-card h3{font-size:20px; font-weight:700; letter-spacing:-.01em; margin-bottom:8px;}
+.skill-card p{font-family:var(--mono); font-size:12px; line-height:1.7; opacity:.65;}
+.skill-card.wide .flex-wide{display:flex; gap:40px; align-items:center;}
+.skill-card.wide .flex-wide .txt{flex:1;}
+.skill-card.wide h3{font-size:32px;}
+.skill-card.wide p{font-size:14px; max-width:640px;}
+.simg.g1{background:linear-gradient(135deg,var(--blue),#8f90ff);}
+.simg.g2{background:linear-gradient(135deg,var(--orange),#ffb27a);}
+.simg.g3{background:linear-gradient(135deg,var(--purple),#f0d4fa);}
+.simg.g4{background:linear-gradient(135deg,#111,#555);}
+.simg.g5{background:linear-gradient(135deg,var(--blue),var(--orange));}
+.simg.g6{background:linear-gradient(135deg,var(--purple),var(--blue));}
+
+/* ---------- About / Marquee ---------- */
+.about-wrap{padding-bottom:60px;}
+.about-text{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding-bottom:70px;
+}
+.about-text .lead{grid-column:2/12; font-size:clamp(22px,2.6vw,34px); font-weight:600; letter-spacing:-.02em; line-height:1.5;}
+.about-text .lead .hl{color:var(--blue);}
+.about-text .lead .hl2{color:var(--orange);}
+.stat-row{display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding:40px 0 90px;}
+.stat{grid-column:span 4; border-top:1px solid var(--line); padding-top:16px;}
+.stat .n{font-size:44px; font-weight:800; letter-spacing:-.02em;}
+.stat .l{font-family:var(--mono); font-size:11px; opacity:.6; margin-top:6px; text-transform:uppercase; letter-spacing:.04em;}
+
+.marquee-region{overflow:hidden; padding:20px 0 120px; position:relative;}
+.marquee-track{
+  display:flex; gap:24px; width:max-content;
+  animation: scroll-x 42s linear infinite;
+}
+.marquee-region:hover .marquee-track{animation-play-state:paused;}
+@keyframes scroll-x{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+.mcard{
+  width:250px; height:360px; border-radius:16px; flex-shrink:0;
+  position:relative; overflow:hidden; border:1px solid var(--line);
+}
+.mcard .cap{
+  position:absolute; bottom:0; left:0; right:0; padding:16px;
+  font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.03em;
+}
+.mcard.person{background:#f4f4f4;}
+.mcard.person .cap{color:#111;}
+.mcard.quote{display:flex; align-items:center; padding:28px;}
+.mcard.quote p{font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.01em;}
+.mcard.q1{background:#ffe9df; color:#8a2e00;}
+.mcard.q2{background:#e2e2ff; color:#1a1acc;}
+.mcard.q3{background:#f5e3fa; color:#7a2c94;}
+.mcard.q4{background:#fff3c4; color:#7a5e00;}
+.avatar{position:absolute; inset:0;}
+
+/* ---------- Attitude / floating tags ---------- */
+.attitude{
+  background:var(--black); color:#fff; padding:130px 0 160px; position:relative; overflow:hidden;
+  min-height:640px;
+}
+.attitude-title{
+  text-align:center; font-size:clamp(30px,4.4vw,58px); font-weight:800; letter-spacing:-.03em; line-height:1.15;
+  max-width:760px; margin:0 auto 20px;
+}
+.attitude-sub{
+  text-align:center; font-family:var(--mono); font-size:13px; opacity:.55; margin-bottom:60px;
+}
+.tag-field{position:relative; width:100%; height:420px; max-width:1100px; margin:0 auto;}
+.ftag{
+  position:absolute; padding:12px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.25);
+  font-family:var(--mono); font-size:13px; white-space:nowrap; color:#fff;
+  background:rgba(255,255,255,.04); backdrop-filter:blur(2px);
+  user-select:none; cursor:default;
+  will-change:transform;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  padding:80px 0 40px; border-top:1px solid var(--line);
+}
+.foot-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:20px;}
+.foot-title{grid-column:span 7; font-size:clamp(28px,3.8vw,48px); font-weight:800; letter-spacing:-.03em; line-height:1.1;}
+.foot-links{grid-column:span 5; display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:13px; align-items:flex-end; justify-content:flex-end;}
+.foot-links a{opacity:.7; transition:opacity .3s;}
+.foot-links a:hover{opacity:1; color:var(--blue);}
+.foot-bottom{display:flex; justify-content:space-between; margin-top:80px; font-family:var(--mono); font-size:11px; opacity:.5; text-transform:uppercase; letter-spacing:.04em;}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .container{padding:0 20px;}
+  header{padding:18px 20px;}
+  .header-center{display:none;}
+  .clock{display:none;}
+  .sec-head{grid-template-columns:1fr; padding:80px 0 40px; gap:16px;}
+  .tagchip{grid-column:1; justify-self:start;}
+  .sec-title{grid-column:1; font-size:32px;}
+  .sec-desc{grid-column:1;}
+  .skills-grid{grid-template-columns:1fr 1fr; gap:14px;}
+  .skill-card{grid-column:span 1;}
+  .skill-card.wide{grid-column:span 2;}
+  .skill-card.wide .flex-wide{flex-direction:column; align-items:flex-start;}
+  .about-text .lead{grid-column:1/13;}
+  .stat-row{grid-template-columns:1fr;}
+  .stat{grid-column:span 1;}
+  .deck-wrap{width:280px; height:360px; transform:scale(.92);}
+  .card{width:280px; height:360px;}
+  .hero-hint{display:none;}
+  .foot-title{grid-column:1/13;}
+  .foot-links{grid-column:1/13; align-items:flex-start; margin-top:24px;}
+  .foot-bottom{flex-direction:column; gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="logo">임:목</div>
+  <div class="header-center">
+    <div class="clock mono" id="clock">SHANGHAI · GMT+8 · --:--:--</div>
+    <nav>
+      <a href="#overview">개요</a>
+      <a href="#fields">분야</a>
+      <a href="#about">작업</a>
+      <a href="#attitude">소개</a>
+    </nav>
+  </div>
+  <a href="#contact" class="cta-btn">연락하기</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="deck-wrap" id="deckWrap"></div>
+  <div class="hero-info">
+    <span class="idx mono" id="cardIdx">01/10</span>
+    <span class="cat mono" id="cardCat">CONCEPT PROJECT</span>
+    <span class="name mono" id="cardName">penTest</span>
+  </div>
+  <div class="hero-hint mono">
+    스크롤하여 프로젝트 넘기기<br>
+    호버 후 클릭하여 자세히 보기
+  </div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview" class="container">
+  <div class="sec-head reveal">
+    <span class="tagchip">00 / Overview</span>
+    <h2 class="sec-title">분야 개요</h2>
+    <p class="sec-desc">디자인과 프론트엔드 사이, 저는 두 언어를 모두 다룰 수 있는 사람이 되고자 합니다. 아래는 대학 3년간 쌓아온 역량의 요약입니다.</p>
+  </div>
+
+  <div class="skills-grid" id="fields">
+    <div class="skill-card wide reveal">
+      <div class="flex-wide">
+        <div class="simg g5" style="width:220px; aspect-ratio:1;"></div>
+        <div class="txt">
+          <span class="num mono">00</span>
+          <h3>안녕하세요, 임목입니다.</h3>
+          <p>디자인과 프론트엔드 사이에서 실험하는 대학 3학년입니다. 저는 기적을 약속하지 않습니다. 성실하고 측정 가능한 좋은 디자인만 약속합니다. 지금까지 10개의 프로젝트를 통해 콘셉트부터 배포까지의 과정을 직접 다뤄왔습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <span class="num mono">01</span>
+      <div class="simg g1"></div>
+      <h3>브랜드 비주얼 디자인</h3>
+      <p>로고, 컬러 시스템, 타이포그래피를 하나의 언어로 정리합니다. 일관된 톤으로 신뢰를 설계합니다.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="num mono">02</span>
+      <div class="simg g2"></div>
+      <h3>웹사이트 디자인 &amp; 개발</h3>
+      <p>Figma에서 코드까지, 디자인과 구현 사이의 손실을 최소화합니다. 픽셀 단위로 검증합니다.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="num mono">03</span>
+      <div class="simg g3"></div>
+      <h3>개인 프로젝트 실전</h3>
+      <p>기획부터 배포까지 혼자 완주한 프로젝트들. 2주 만에 1,000명 가입을 달성한 경험이 있습니다.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="num mono">04</span>
+      <div class="simg g4"></div>
+      <h3>공모전 &amp; 수상</h3>
+      <p>제한된 시간 안에서 임팩트를 만드는 훈련. 여러 교내외 공모전에서 입상했습니다.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="num mono">05</span>
+      <div class="simg g5"></div>
+      <h3>UX 리서치</h3>
+      <p>사용자 인터뷰와 데이터를 기반으로 가설을 검증합니다. 태스크 완료율을 40% 향상시킨 사례가 있습니다.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="num mono">06</span>
+      <div class="simg g6"></div>
+      <h3>AI 툴 탐구</h3>
+      <p>생성형 AI를 워크플로우에 통합해 반복 작업을 줄이고 실험 속도를 높이는 방법을 연구합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT / MARQUEE ================= -->
+<section id="about" class="container about-wrap">
+  <div class="sec-head reveal">
+    <span class="tagchip">02 / About</span>
+    <h2 class="sec-title">작업 &amp; 소개</h2>
+    <p class="sec-desc">디자인은 취향이 아니라 근거라고 믿습니다. 아래는 제가 작업하며 지켜온 기준들입니다.</p>
+  </div>
+
+  <div class="about-text">
+    <p class="lead reveal">
+      저는 <span class="hl">측정 가능한 디자인</span>을 만듭니다. 감이 아니라 데이터로, 화려함이 아니라 <span class="hl2">명확함</span>으로 설득합니다.
+      3년간 10개의 프로젝트를 진행하며, 콘셉트 프로젝트부터 인턴십까지 다양한 맥락에서 &ldquo;좋은 디자인&rdquo;이 무엇인지 계속 질문해왔습니다.
+    </p>
+  </div>
+
+  <div class="stat-row reveal">
+    <div class="stat">
+      <div class="n">1,000+</div>
+      <div class="l">2주 만에 달성한 신규 가입자</div>
+    </div>
+    <div class="stat">
+      <div class="n">40%</div>
+      <div class="l">UX 개선으로 향상된 태스크 완료율</div>
+    </div>
+    <div class="stat">
+      <div class="n">10</div>
+      <div class="l">완주한 프로젝트 수</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-region reveal">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ================= ATTITUDE ================= -->
+<section id="attitude" class="attitude">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="attitude-title">완성도는 태도에서 시작됩니다.</h2>
+      <p class="attitude-sub mono">LEARNING ATTITUDE — 10 KEYWORDS THAT SHAPE HOW I WORK</p>
+    </div>
+    <div class="tag-field" id="tagField"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="contact" class="container">
+  <div class="foot-grid reveal">
+    <h2 class="foot-title">함께 좋은 것을<br>만들어보고 싶다면.</h2>
+    <div class="foot-links">
+      <a href="mailto:hello@imok.design">hello@imok.design</a>
+      <a href="#">Instagram</a>
+      <a href="#">GitHub</a>
+      <a href="#">Behance</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 임목. All rights reserved.</span>
+    <span>Seoul, Republic of Korea</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Clock (GMT+8 Shanghai) ---------- */
+  var clockEl = document.getElementById('clock');
+  function updateClock(){
+    var now = new Date();
+    var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    var shanghai = new Date(utc + (8 * 3600000));
+    var hh = String(shanghai.getHours()).padStart(2,'0');
+    var mm = String(shanghai.getMinutes()).padStart(2,'0');
+    var ss = String(shanghai.getSeconds()).padStart(2,'0');
+    clockEl.textContent = 'SHANGHAI · GMT+8 · ' + hh + ':' + mm + ':' + ss;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  /* ---------- Header dark/light toggle on hero ---------- */
+  var header = document.getElementById('site-header');
+  var hero = document.getElementById('hero');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        header.classList.add('on-dark');
+      } else {
+        header.classList.remove('on-dark');
+      }
+    });
+  }, {threshold:0.5});
+  io.observe(hero);
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ revealIO.observe(el); });
+
+  /* ================= HERO 3D DECK ================= */
+  var projects = [
+    {name:'penTest', cat:'콘셉트 프로젝트', cls:'m1', accent:'#ff3b30'},
+    {name:'홍구 로봇', cat:'수업 과제', cls:'m2', accent:'#8a5a3c'},
+    {name:'plated.', cat:'개인 프로젝트', cls:'m3', accent:'#e8c9a0'},
+    {name:'NERVE', cat:'콘셉트 프로젝트', cls:'m4', accent:'#39b6d9'},
+    {name:'archon', cat:'수업 과제', cls:'m5', accent:'#ff5f0f'},
+    {name:'K-클리닉', cat:'개인 프로젝트', cls:'m6', accent:'#ffffff'},
+    {name:'HYVE.SYSTEMS', cat:'인턴십 프로젝트', cls:'m7', accent:'#1fbf9f'},
+    {name:'HSE', cat:'인턴십 프로젝트', cls:'m8', accent:'#b8b8b8'},
+    {name:'EMBER', cat:'개인 프로젝트', cls:'m9', accent:'#c0392b'},
+    {name:'Vectra CNC', cat:'수업 과제', cls:'m10', accent:'#c0392b'}
+  ];
+
+  function mockHTML(p){
+    return '' +
+      '<div class="mock '+p.cls+'">' +
+        '<div class="m-top"><span>'+p.name.toUpperCase()+'</span><span class="m-dot"></span></div>' +
+        '<div class="m-body">' +
+          '<div class="m-title">'+p.name+'</div>' +
+          '<div class="m-sub">'+p.cat+'</div>' +
+          '<div class="m-bars">' +
+            '<div class="m-bar" style="height:6px;"></div>' +
+            '<div class="m-bar" style="height:6px;width:60%;"></div>' +
+            '<div class="m-bar" style="height:6px;width:35%;"></div>' +
+          '</div>' +
+          '<div class="m-grid">' +
+            '<div class="m-box"></div><div class="m-box"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="m-foot"><span>2026</span><span>IMOK.DESIGN</span></div>' +
+      '</div>';
+  }
+
+  var deckWrap = document.getElementById('deckWrap');
+  var cardIdx = document.getElementById('cardIdx');
+  var cardCat = document.getElementById('cardCat');
+  var cardName = document.getElementById('cardName');
+
+  var order = projects.map(function(_,i){return i;}); // order[0] = front card index into projects
+
+  var cardEls = [];
+  projects.forEach(function(p, i){
+    var c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = mockHTML(p) + '<div class="badge">프로젝트<br>보기</div>';
+    deckWrap.appendChild(c);
+    cardEls.push(c);
+  });
+
+  var N = projects.length;
+
+  function layout(){
+    order.forEach(function(projIdx, depth){
+      var el = cardEls[projIdx];
+      var d = depth; // 0 = front
+      var ty = d * 14;
+      var tz = -d * 90;
+      var scale = 1 - d * 0.045;
+      var bright = 1 - d * 0.09;
+      el.style.zIndex = N - d;
+      el.style.transform = 'translateY('+ty+'px) translateZ('+tz+'px) scale('+scale+')';
+      el.style.filter = 'brightness('+Math.max(bright,0.35)+')';
+      el.style.opacity = d > 6 ? 0 : 1;
+      el.style.pointerEvents = d === 0 ? 'auto' : 'none';
+    });
+    var frontIdx = order[0];
+    var p = projects[frontIdx];
+    cardIdx.textContent = String(frontIdx+1).padStart(2,'0') + '/10';
+    cardCat.textContent = p.cat.toUpperCase();
+    cardName.textContent = p.name;
+  }
+  layout();
+
+  function advance(){
+    var first = order.shift();
+    order.push(first);
+    layout();
+  }
+
+  var lastWheel = 0;
+  hero.addEventListener('wheel', function(e){
+    var now = Date.now();
+    if(now - lastWheel < 500) return;
+    lastWheel = now;
+    advance();
+  }, {passive:true});
+
+  var autoTimer = setInterval(advance, 3400);
+  hero.addEventListener('mouseenter', function(){ clearInterval(autoTimer); });
+  hero.addEventListener('mouseleave', function(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(advance, 3400);
+  });
+
+  /* Parallax tilt */
+  hero.addEventListener('mousemove', function(e){
+    var rect = hero.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width - 0.5;
+    var y = (e.clientY - rect.top) / rect.height - 0.5;
+    deckWrap.style.transform = 'rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)';
+
+    var frontEl = cardEls[order[0]];
+    var frontRect = frontEl.getBoundingClientRect();
+    var badge = frontEl.querySelector('.badge');
+    if(e.clientX >= frontRect.left && e.clientX <= frontRect.right && e.clientY >= frontRect.top && e.clientY <= frontRect.bottom){
+      badge.classList.add('show');
+      var bx = e.clientX - frontRect.left - 52;
+      var by = e.clientY - frontRect.top - 52;
+      badge.style.left = bx + 'px';
+      badge.style.top = by + 'px';
+    } else {
+      badge.classList.remove('show');
+    }
+  });
+  hero.addEventListener('mouseleave', function(){
+    deckWrap.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    cardEls.forEach(function(c){ c.querySelector('.badge').classList.remove('show'); });
+  });
+
+  cardEls.forEach(function(el, i){
+    el.addEventListener('click', function(){
+      if(order[0] === i) advance();
+    });
+  });
+
+  /* ================= MARQUEE ================= */
+  var quotes = [
+    {cls:'q1', text:'&ldquo;완벽함보다 완주를 믿습니다.&rdquo;'},
+    {cls:'q2', text:'&ldquo;디자인은 취향이 아니라 근거입니다.&rdquo;'},
+    {cls:'q3', text:'&ldquo;작은 디테일이 신뢰를 만듭니다.&rdquo;'},
+    {cls:'q4', text:'&ldquo;배우는 속도가 곧 경쟁력입니다.&rdquo;'}
+  ];
+  var avatarGradients = [
+    'radial-gradient(circle at 35% 30%, #ffd7c2, #ff5f0f 70%)',
+    'radial-gradient(circle at 60% 25%, #d6d6ff, #3233ff 70%)',
+    'radial-gradient(circle at 40% 35%, #f3d4fb, #c67fd9 70%)',
+    'radial-gradient(circle at 50% 30%, #d0d0d0, #333 75%)'
+  ];
+  var names = ['멘토 A','동료 B','클라이언트 C','교수 D'];
+
+  function buildMarqueeSet(){
+    var frag = document.createDocumentFragment();
+    for(var i=0;i<4;i++){
+      var pcard = document.createElement('div');
+      pcard.className = 'mcard person';
+      pcard.innerHTML = '<div class="avatar" style="background:'+avatarGradients[i]+'"></div><div class="cap mono">'+names[i]+'</div>';
+      frag.appendChild(pcard);
+
+      var q = quotes[i];
+      var qcard = document.createElement('div');
+      qcard.className = 'mcard quote ' + q.cls;
+      qcard.innerHTML = '<p>'+q.text+'</p>';
+      frag.appendChild(qcard);
+    }
+    return frag;
+  }
+  var track = document.getElementById('marqueeTrack');
+  track.appendChild(buildMarqueeSet());
+  track.appendChild(buildMarqueeSet());
+
+  /* ================= FLOATING TAGS (physics) ================= */
+  var tagWords = ['매끄러운 경험','개인화','효율 우선','핵심 지표','픽셀 단위 구현','브랜드 포지셔닝','맞춤 제작','꾸준한 학습','전략적 사고','감성 중심'];
+  var tagField = document.getElementById('tagField');
+  var tags = [];
+
+  function initTags(){
+    var rect = tagField.getBoundingClientRect();
+    var w = rect.width, h = rect.height;
+    tagWords.forEach(function(word, i){
+      var el = document.createElement('div');
+      el.className = 'ftag mono';
+      el.textContent = word;
+      tagField.appendChild(el);
+
+      var col = i % 5;
+      var row = Math.floor(i / 5);
+      var x = (col + 0.5) * (w / 5) + (Math.random()*40-20);
+      var y = (row + 0.5) * (h / 2) + (Math.random()*30-15);
+
+      tags.push({
+        el: el,
+        homeX: x, homeY: y,
+        x: x, y: y,
+        vx: 0, vy: 0
+      });
+    });
+  }
+
+  var mouse = {x:-9999, y:-9999, active:false};
+  tagField.addEventListener('mousemove', function(e){
+    var rect = tagField.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  });
+  tagField.addEventListener('mouseleave', function(){
+    mouse.active = false;
+    mouse.x = -9999; mouse.y = -9999;
+  });
+
+  function tick(){
+    tags.forEach(function(t){
+      var dx = t.homeX - t.x;
+      var dy = t.homeY - t.y;
+      var springK = 0.03;
+      var damp = 0.86;
+
+      var ax = dx * springK;
+      var ay = dy * springK;
+
+      if(mouse.active){
+        var mdx = t.x - mouse.x;
+        var mdy = t.y - mouse.y;
+        var dist = Math.sqrt(mdx*mdx + mdy*mdy) || 1;
+        var minDist = 110;
+        if(dist < minDist){
+          var force = (minDist - dist) / minDist * 3.2;
+          ax += (mdx/dist) * force;
+          ay += (mdy/dist) * force;
+        }
+      }
+
+      t.vx = (t.vx + ax) * damp;
+      t.vy = (t.vy + ay) * damp;
+      t.x += t.vx;
+      t.y += t.vy;
+
+      t.el.style.transform = 'translate('+(t.x - t.el.offsetWidth/2)+'px, '+(t.y - t.el.offsetHeight/2)+'px)';
+    });
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('load', function(){
+    initTags();
+    requestAnimationFrame(tick);
+  });
+  window.addEventListener('resize', function(){
+    tagField.innerHTML = '';
+    tags = [];
+    initTags();
+  });
+
+})();
+</script>
+</body>
+</html>
